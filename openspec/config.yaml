@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  本项目使用 SDD（Spec-Driven Development）约束 Codex vibe coding。
+  项目级长期上下文位于 spec/。
+  单次变更上下文位于 openspec/changes/<change-name>/。
+  Codex 入口规则位于 AGENTS.md。
+  交互原则位于 docs/sdd/interaction-principles.md。
+
+rules:
+  proposal:
+    - 必须包含背景、目标、非目标、影响范围和成功标准。
+    - 如果信息不足，先提问，不要编造需求。
+  design:
+    - 必须列出至少一个备选方案和推荐理由。
+    - 涉及数据、权限、部署或外部依赖时必须写风险与回滚。
+  tasks:
+    - 任务必须可勾选。
+    - 每个任务应能独立验证。
+  plan:
+    - 必须写入 openspec/changes/<change-name>/plan.md。
+    - 必须包含文件清单、执行步骤、验证命令、失败排查和回滚方式。

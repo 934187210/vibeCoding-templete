@@ -1,0 +1,90 @@
+# Design
+
+> 维护规则：本文件记录项目级长期设计与架构决策。单次变更的设计先写入 `openspec/changes/<change>/design.md`，只有稳定下来后才提升到这里。
+
+## 1. 架构概览
+
+```text
+[User Request]
+      |
+      v
+[AGENTS.md: short entry rules]
+      |
+      v
+[spec/: project-level truth] ---- [docs/sdd/: workflow, principles, taste, quality gates]
+      |
+      v
+[openspec/changes/<change>/: change-level context]
+      |
+      v
+[plan -> execute -> verify -> archive]
+```
+
+## 2. 模块划分
+
+- **AGENTS.md**：Codex 的入口规则，包含必须遵守的最小工作协议。
+- **spec/**：项目级长期需求、设计、任务、日志、目录结构。
+- **openspec/**：OpenSpec 规格和单次变更目录。
+- **docs/sdd/**：SDD 工作流、交互原则、OpenSpec + superpowers 协作方式、frontend-ai-workflow 前端 AI 工作方式、taste-skills 前端视觉规则、harness-engineering 落地说明。
+- **docs/sdd/frontend-ai-workflow.md**：前端 AI 工作方式，定义前端任务分类、视觉来源处理、设计系统选择、组件边界和验证闭环。
+- **docs/sdd/quality-gates.md**：质量门禁，定义 fast/standard/strict lane、context budget、前端还原度、工程结构和验证预算。
+- **docs/templates/**：可复制的 proposal、design、tasks、plan、agent prompt 模板。
+- **backend/frontend/prototype/**：业务代码或原型的预留目录。
+
+## 3. 关键决策
+
+### 决策 1：短入口 + 长上下文落盘
+
+- **选择**：`AGENTS.md` 只放稳定入口规则，详细规则放到 `docs/sdd/`。
+- **放弃**：把所有规范塞进一个超长系统提示词。
+- **理由**：短入口更容易被 agent 遵守，详细上下文可按需读取。
+
+### 决策 2：两级规格
+
+- **选择**：`spec/` 管项目级，`openspec/changes/` 管单次变更。
+- **放弃**：所有需求都写在一个 README 或任务清单里。
+- **理由**：长期决策和短期实现细节分离，归档、审计、恢复更清晰。
+
+### 决策 3：OpenSpec 管规格，superpowers 管过程
+
+- **选择**：OpenSpec 提供产物结构，superpowers 提供 agent 行为流程。
+- **放弃**：只靠口头提示词管理模型。
+- **理由**：规格和过程都需要可检查的物理载体。
+
+### 决策 4：taste-skills 管前端视觉品味
+
+- **选择**：对 landing page、portfolio、redesign 等展示型前端任务，引入 `design-taste-frontend` 的 Design Read、三枚设计拨盘和 pre-flight check。
+- **放弃**：让所有前端页面沿用通用 AI 默认审美，或把 dashboard / 数据表误套成营销页视觉规则。
+- **理由**：视觉品味需要独立的审查层；同时必须限定适用范围，避免与后台产品设计系统冲突。
+
+### 决策 4.1：taste pack 只做轻量分流，不做硬依赖
+
+- **选择**：本模板默认集成 `design-taste-frontend`，并在 `docs/sdd/taste-skills.md` 中记录上游 taste pack 的可选技能分流，例如 brandkit、image-to-code、redesign 和风格型 skill。
+- **放弃**：把上游所有 taste skill 都写成本模板硬依赖，或默认要求所有前端任务都走同一个高视觉营销页规则。
+- **理由**：不同 agent 环境安装的 skills 不一致；模板应提供稳定默认路径，并在可选技能存在时增强 Figma 粗稿、品牌探索和现有页面 redesign 的处理能力。
+
+### 决策 5：Quality Gates 管还原度、结构和验证预算
+
+- **选择**：引入 `docs/sdd/quality-gates.md`，让 agent 先判断 fast lane、standard lane、strict lane，再决定读取范围、工程结构要求和验证强度。
+- **放弃**：所有任务默认走完整 OpenSpec 和完整测试链路，或低风险任务完全不验证。
+- **理由**：真实项目中，小样式修改需要低 token、低成本但可证明的验证；功能、架构、数据和部署变更仍需要完整规格、计划、执行和验证闭环。
+
+### 决策 6：Frontend AI Workflow 管前端执行顺序
+
+- **选择**：新增 `docs/sdd/frontend-ai-workflow.md`，把前端任务从 brief 到视觉来源、设计系统、组件边界、实现和验证串成固定工作方式。
+- **放弃**：只靠 taste skill 提醒审美，或只靠 quality gates 在完成前检查结果。
+- **理由**：前端偏差往往发生在动手前：未识别任务类型、未确认视觉来源、未复用 token、未规划组件状态。把这些前置为工作方式，能减少 vibe coding 里的字体、边框、间距和整体风格漂移。
+
+## 4. 验证策略
+
+- 文档变更：检查目录、链接、模板字段、术语一致性。
+- 代码变更：按 `plan.md` 运行最小相关测试。
+- 前端展示页：按 `docs/sdd/taste-skills.md` 做 taste pre-flight check。
+- 前端任务：按 `docs/sdd/frontend-ai-workflow.md` 检查任务分类、视觉来源、设计系统、组件边界和验证闭环。
+- UI 和工程结构变更：按 `docs/sdd/quality-gates.md` 选择验证预算，检查设计 token、文件职责和关键视口。
+- 部署变更：先根因排查，再执行可逆验证。
+
+## 5. 待定项
+
+- 是否需要为常见变更生成自动化脚手架命令。
+- 是否需要新增项目专属 slash command 或 Codex prompt。
