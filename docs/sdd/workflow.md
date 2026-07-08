@@ -8,7 +8,7 @@
 clarify -> openspec scaffold -> brainstorm -> plan -> execute -> verify -> archive
 ```
 
-核心原则：规格先于实现，计划先于代码，验证先于完成声明。
+核心原则：规格先于实现，计划先于代码，验证先于完成声明。standard lane 和 strict lane 必须按模块闭环推进，详见 `docs/sdd/module-closed-loop.md`。
 
 在进入完整流程前，先判断任务 lane：
 
@@ -88,6 +88,7 @@ openspec/changes/<change-name>/
 
 - 文件清单：创建、修改、测试文件。
 - 文件职责：每个新增或重点修改文件负责什么，不负责什么。
+- 模块闭环表：模块、覆盖 AC、文件职责、验证方式、证据指针、完成判定。
 - 质量门禁：前端还原度、工程结构、验证预算和 context budget。
 - 任务拆分：每个任务 2-5 分钟级别或一个明确小闭环。
 - 验证命令：命令、期望结果、失败时下一步。
@@ -99,6 +100,8 @@ openspec/changes/<change-name>/
 ## 5. execute：执行阶段
 
 执行阶段只按照 `plan.md` 工作。
+
+standard lane 和 strict lane 一次只推进一个模块闭环。若执行中发现 AC 缺失、计划失真、模块边界错误或验证方式不可用，必须停止实现，先更新 `plan.md` 或询问用户。
 
 执行前必须做一次动手前准备：
 
@@ -144,6 +147,8 @@ UI 类变更：
 - 有视觉基线：使用 Storybook/Chromatic/Playwright 等截图对比。
 - 无视觉基线：提供浏览器截图或明确人工视觉检查结论。
 
+standard / strict lane 的验证结果必须能回填到模块闭环表的证据指针。
+
 部署类变更：
 
 - 先复述错误现象。
@@ -175,6 +180,7 @@ openspec/changes/archive/YYYY-MM-DD-<change-name>/
 
 - `tasks.md` 是否全部完成。
 - `plan.md` 是否与实际执行一致。
+- 每个模块是否有证据指针，proposal AC 是否全部有证据。
 - `specs/**/spec.md` 是否需要合并到 `openspec/specs/`。
 - `design.md` 是否包含长期架构决策，是否需要提升到 `spec/design.md`。
 - `spec/devlog.md` 是否需要追加记录。
@@ -187,3 +193,4 @@ openspec/changes/archive/YYYY-MM-DD-<change-name>/
 - 禁止为了通过测试而删除测试。
 - 禁止未验证就宣布完成。
 - 禁止对部署问题反复试错而不做根因分析。
+- 禁止 standard / strict lane 绕过模块闭环直接散改文件。

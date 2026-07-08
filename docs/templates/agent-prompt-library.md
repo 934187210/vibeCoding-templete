@@ -2,6 +2,8 @@
 
 本文档提供 vibe coding 中常用 prompt 模板，按 prompt engineering 模式分类。每个模板可直接复制使用。
 
+任何用于 AI agent 功能的 prompt 都应作为 prompt asset 管理：记录用途、版本、输入输出 schema、正例、反例、eval 和 trace 字段。不要把关键 prompt 只留在聊天记录里。
+
 ## 1. 系统角色 prompt
 
 ### 1.1 通用角色
@@ -123,6 +125,25 @@
 5. 如果完成，输出 DONE
 ```
 
+### 8.1 Agent loop harness contract
+
+```text
+工具权限：
+- 只读工具：<list>
+- 写入工具：<list>
+- 高风险工具：<需要人工确认>
+
+循环策略：
+- 最大轮次：<N>
+- 连续失败 <N> 次后停止并报告
+- 触发高风险动作时先请求确认
+
+停止条件：
+- 所有 AC 均有证据指针
+- eval 通过
+- trace 已记录
+```
+
 ## 9. Eval prompt
 
 ```text
@@ -139,10 +160,30 @@
 }
 ```
 
-## 10. 使用指南
+## 10. Prompt Asset 记录模板
+
+```markdown
+# Prompt Asset: <name>
+
+- Version: v0.1.0
+- Owner:
+- Use case:
+- Prompt mode: 分类 / 抽取 / 改写 / 规划 / 评审 / RAG / agent loop
+- Input schema:
+- Output schema:
+- Positive examples:
+- Negative examples:
+- Context sources:
+- Tools allowed:
+- Eval command or cases:
+- Trace fields: prompt version / model / tool calls / latency / cost / result
+```
+
+## 11. 使用指南
 
 - 复制模板 → 替换占位符 → 加入业务上下文 → 测试 3-5 个 case
 - 改 prompt 后必须跑 eval 集
 - 同一类任务用同一模板，不临时发明
+- AI agent prompt 必须进入当前 change 的模块闭环，不能只在对话里临时生成
 
 详见 `docs/sdd/conventions/ai-agent-dev.md`。

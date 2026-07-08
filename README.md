@@ -7,14 +7,16 @@
 - 用 `spec/` 管项目级长期需求、设计、任务和日志。
 - 用 `openspec/changes/<change>/` 管单次变更的 proposal、design、spec、plan、tasks。
 - 用 `AGENTS.md` 给 Codex 提供短入口和强约束。
+- 用 `skills/vibe-sdd-workflow/` 提供强管控 vibe coding skill，把“定图纸、打地基、立规矩”变成写代码前的阻断门禁。
 - 用 `docs/sdd/` 保存完整工作流、小交互原则和前端 taste-skills 规则，避免把所有内容塞进一个巨型提示词。
 
 ## 快速开始
 
 1. 阅读 `AGENTS.md`。
-2. 在 `spec/requirements.md` 写清项目目标。
-3. 在 `spec/design.md` 记录长期架构。
-4. 每个需求新建一个 OpenSpec 变更目录：
+2. 涉及产品开发、Figma/前端页面、API 公共契约、AI agent 或项目规范时，先读取 `skills/vibe-sdd-workflow/SKILL.md`。
+3. 在 `spec/requirements.md` 写清项目目标。
+4. 在 `spec/design.md` 记录长期架构。
+5. 每个需求新建一个 OpenSpec 变更目录：
 
 ```bash
 mkdir -p openspec/changes/<change-name>/specs/<capability>
@@ -24,7 +26,15 @@ cp docs/templates/change-tasks.md openspec/changes/<change-name>/tasks.md
 cp docs/templates/change-plan.md openspec/changes/<change-name>/plan.md
 ```
 
-5. 按 `docs/sdd/workflow.md` 执行：澄清、脚手架、设计、计划、执行、验证、归档。
+6. 按 `docs/sdd/workflow.md` 执行：澄清、脚手架、设计、计划、执行、验证、归档。
+
+standard lane 和 strict lane 需要在 `plan.md` 中按模块闭环推进：每个模块绑定 AC、文件职责、验证命令、证据指针和完成判定。详见 `docs/sdd/module-closed-loop.md`。
+
+归档前建议运行：
+
+```bash
+scripts/validate-change.sh --archive-ready openspec/changes/<change-name>
+```
 
 ## 目录结构
 
@@ -36,6 +46,8 @@ cp docs/templates/change-plan.md openspec/changes/<change-name>/plan.md
 ├── docs/
 │   ├── sdd/
 │   └── templates/
+├── skills/
+│   └── vibe-sdd-workflow/
 ├── spec/
 ├── openspec/
 │   ├── config.yaml
@@ -51,9 +63,11 @@ cp docs/templates/change-plan.md openspec/changes/<change-name>/plan.md
 ## 推荐工具
 
 - OpenSpec：管理规格、变更、归档。
+- vibe-sdd-workflow：把定图纸、打地基、立规矩、spec 同步、前端标准、公共层优先和 AI agent harness 变成阻断式工作流。
 - superpowers：驱动 brainstorming、writing-plans、executing-plans、debugging、verification。
 - taste-skills：在 landing page、portfolio、redesign 等前端展示页面中做 Design Read、视觉拨盘和交付前 pre-flight 审查。
 - Context7：查询库、框架、SDK、CLI、云服务的当前文档。
+- validate-change：检查 OpenSpec change 结构与 archive-ready 状态。
 
 ## 参考思想
 

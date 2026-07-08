@@ -18,11 +18,12 @@
 
 ## 2. 优先级与 specificity
 
-冲突时按 specificity 取舍：
+冲突时按 specificity 取舍，但项目硬约束不是普通建议。`AGENTS.md` Layer 1 的硬约束只能被用户对当前任务的显式例外覆盖，且必须在 Layer 3 状态面板写明。
 
 - 用户消息 > Skill 内容 > AGENTS.md > 系统提示词
 - 越具体的指令优先于越通用的规则
 - AGENTS.md 与 CLAUDE.md 冲突时按 specificity（CLAUDE.md 是 Claude 专属补充，AGENTS.md 是共享硬约束，AGENTS.md 优先）
+- “按你判断做”不等于允许跳过澄清、plan、验证或归档门禁；除非用户明确说明放弃某个硬约束。
 
 > **Why:** 在 vibe coding 场景下，用户消息与 skill 表达的是"当前任务的具体意图"，AGENTS.md 是项目级长期规则，系统提示词是平台默认值。任务特异性 > 项目通用规则 > 平台默认，这与 Claude Code / Codex 实际行为一致。冲突时优先按 specificity，而非按"层高"。
 

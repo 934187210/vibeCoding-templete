@@ -13,5 +13,7 @@
 ## 后续可选任务
 
 - [ ] 为 OpenSpec 变更创建脚手架脚本。
-- [ ] 为归档流程创建检查清单或自动化命令。
+- [x] 为归档流程创建检查清单或自动化命令。
 - [ ] 基于真实业务项目补充 `backend/`、`frontend/`、`prototype/` 规范。
+- [x] 将 standard / strict lane 升级为模块闭环执行。
+- [x] 新增强管控 `vibe-sdd-workflow` skill，约束 spec 同步、前端标准、公共层优先和 AI agent harness。

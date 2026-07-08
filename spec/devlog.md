@@ -34,3 +34,12 @@
   - 硬约束遵循：✅（"不确定要问，不要猜" 在本次单任务中无歧义，未触发；"完成前必须验证" 已通过 openspec validate + rg 校验闭环）
   - 证据提供：✅（每次工具调用都有具体路径 + rg 输出）
   - 备注：本验证是"会话内自检"，更可信的 cross-session 验证需要在新会话中重复执行一遍同样的小任务，对比硬约束遵循率。
+
+## 2026-07-07
+
+- 强化 vibe coding 闭环：
+  - 新增 `docs/sdd/module-closed-loop.md`，把 standard / strict lane 的执行单位定义为 AC → 模块 → 任务 → 证据闭环。
+  - 更新 `AGENTS.md` / `CLAUDE.md` / `openspec/config.yaml`，要求当前 change 的 `plan.md` 模块任务、证据指针和 plan drift 处理。
+  - 升级 change 模板，补充模块闭环表、Figma/前端状态矩阵、公共层引用、AI agent prompt/context/tool-harness/eval/trace 五件套。
+  - 新增 `scripts/validate-change.sh`，支持 change 结构检查和 `--archive-ready` 归档门禁。
+  - 新增 `skills/vibe-sdd-workflow/`，把“定图纸、打地基、立规矩”沉淀为强管控 skill；缺 spec 同步、前端标准、公共层优先或 AI agent harness 时阻断业务实现。
