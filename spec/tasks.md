@@ -17,3 +17,6 @@
 - [ ] 基于真实业务项目补充 `backend/`、`frontend/`、`prototype/` 规范。
 - [x] 将 standard / strict lane 升级为模块闭环执行。
 - [x] 新增强管控 `vibe-sdd-workflow` skill，约束 spec 同步、前端标准、公共层优先和 AI agent harness。
+- [x] 补齐后端 REST envelope 规范，避免公共层文档断链。
+- [x] 新增框架边界说明和 `validate-framework.sh`，区分模板资产与未来产品代码。
+- [x] 收敛入口规则，明确 AGENTS/CLAUDE、skill、spec/change、docs/templates、scripts 的职责层级。

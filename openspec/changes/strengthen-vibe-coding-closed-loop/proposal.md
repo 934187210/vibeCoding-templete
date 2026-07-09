@@ -14,6 +14,7 @@
 - [x] 强化 AI agent 任务模板，要求 prompt、context、tool/harness、eval、trace 五件套。
 - [x] 新增轻量校验脚本，把归档前未完成任务、缺失 artifact 和占位符问题变成可检查证据。
 - [x] 更新长期 SDD 文档、模板、spec 和 devlog，保持 Claude / Codex 兼容。
+- [x] 收敛入口规则和文档职责，明确控制面、事实面、解释面和校验面的优先级。
 
 ## 非目标
 
@@ -41,12 +42,16 @@
 - [x] AC-6: 新增 `scripts/validate-change.sh`，支持结构检查和 `--archive-ready` 归档检查。
 - [x] AC-7: `openspec/specs/sdd-framework/spec.md` 包含模块闭环、归档门禁、前端/Figma 契约和 AI agent harness 的 accepted requirements。
 - [x] AC-8: 文档验证命令通过，并记录未覆盖的风险。
+- [x] AC-9: `docs/sdd/framework-boundaries.md` 明确框架资产与未来产品代码边界，避免模板提前产品化。
+- [x] AC-10: 新增 `scripts/validate-framework.sh`，检查必需文件、陈旧引用和模板阶段产品代码越界。
+- [x] AC-11: 入口规则、主 skill、解释文档和校验脚本的职责分层明确，避免 agent 把所有文档都当成同级强规则。
 
 ## 证据收集方式
 
 - 规格验证：`openspec validate --specs --strict --no-interactive`
 - Change 结构验证：`scripts/validate-change.sh openspec/changes/strengthen-vibe-coding-closed-loop`
 - 归档门禁验证：`scripts/validate-change.sh --archive-ready openspec/changes/strengthen-vibe-coding-closed-loop`
+- 框架体检：`scripts/validate-framework.sh`
 - 文档一致性：`rg` 检查模块闭环、Figma、AI agent harness、archive-ready 等关键术语。
 
 ## 成功标准
@@ -55,6 +60,7 @@
 - [x] 本 change 的 `tasks.md` 全部勾选。
 - [x] 本 change 的 `proposal.md` AC 全部勾选。
 - [x] `openspec validate` 和 `scripts/validate-change.sh` 均通过。
+- [x] `scripts/validate-framework.sh` 通过。
 
 ## 风险
 

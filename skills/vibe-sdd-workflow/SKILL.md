@@ -9,6 +9,18 @@ description: 当用户要通过 vibe coding 开发、修改或扩展产品时使
 
 当门禁不通过时，停止业务实现。先补齐缺失的图纸、地基、规矩或向用户确认。
 
+## 角色定位
+
+本 skill 是本模板中产品开发、规范变更和质量门禁任务的唯一流程主控。
+
+- `AGENTS.md` 只负责入口、铁律和 lane 路由。
+- 本 skill 负责决定是否能进入实现、需要读取哪些门禁、缺什么就停在哪里。
+- `spec/` 和当前 `openspec/changes/<change>/` 是事实来源。
+- `docs/sdd/` 和 `docs/templates/` 是按需解释资料，不是第一执行入口。
+- `scripts/` 是完成前的硬校验，不能被口头自信替代。
+
+不要把所有文档都当成同级强规则。先走本 skill 的路由，再读取相关参考文件。
+
 ## 触发场景
 
 用户出现以下意图时，使用本 skill：
@@ -69,6 +81,17 @@ description: 当用户要通过 vibe coding 开发、修改或扩展产品时使
 - `references/ai-agent-feature-gate.md`：AI agent 功能门禁。
 
 根据任务类型读取对应参考文件。涉及多个类型时，读取多个门禁。
+
+## 任务路由表
+
+| 用户任务 | 必读门禁 | 先确认什么 | 未通过时 |
+| --- | --- | --- | --- |
+| 新产品、MVP、完整功能 | `spec-sync-gate.md` | PRD、AC、边界、当前 change | 先补需求和验收标准 |
+| Figma、截图、页面、组件、样式 | `frontend-standard-gate.md` | UI 视图、token、参考组件、状态矩阵 | 先补视觉/组件标准 |
+| 后端 API、前后端联调、公共契约 | `public-layer-first-gate.md` | request/response/error、共享类型、前端 apiClient | 先补公共层契约 |
+| AI agent、prompt、context、tool、eval | `ai-agent-feature-gate.md` | prompt/context/harness/eval/trace | 先补 agent harness 包 |
+| 框架规则、质量门禁、模板调整 | `spec-sync-gate.md` | 当前规则层级、影响范围、accepted spec | 先同步 change/spec |
+| 报错、测试失败、部署失败 | 按相关任务类型选择 | 原始错误、根因假设、只读证据 | 无新证据时停止重复尝试 |
 
 ## 小步端到端切片
 

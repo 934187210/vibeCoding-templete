@@ -39,8 +39,17 @@
 | `skills/vibe-sdd-workflow/references/public-layer-first-gate.md` | Create | Public layer first blocking gate | Business feature implementation |
 | `skills/vibe-sdd-workflow/references/ai-agent-feature-gate.md` | Create | AI agent prompt/context/harness/eval gate | Vendor-specific agent SDK code |
 | `skills/vibe-sdd-workflow/evals/evals.json` | Create | Trigger and behavior eval prompts for the skill | Automated benchmark runner |
+| `docs/sdd/conventions/rest-envelope.md` | Create | Backend request/response/error envelope convention | Business endpoint implementation |
+| `docs/sdd/framework-boundaries.md` | Create | Framework-vs-product boundary and file value map | Per-product architecture decisions |
+| `scripts/validate-framework.sh` | Create | Framework integrity and product-boundary validation | Deep semantic content validation |
+| `AGENTS.md` | Modify | Short AI entrypoint and routing layer | Long explanatory guidance |
+| `CLAUDE.md` | Modify | Claude mechanism adapter | Repeating shared rules |
+| `README.md` | Modify | Human quick-start and framework overview | First AI execution path |
+| `skills/vibe-sdd-workflow/SKILL.md` | Modify | Single blocking workflow controller | General SDD explanation |
+| `docs/sdd/framework-boundaries.md` | Modify | Framework/product and control/reference boundary | Per-task execution plan |
 | `spec/design.md` | Modify | Durable architecture decision | Per-change details |
 | `spec/structure.md` | Modify | Directory map | Usage guide |
+| `spec/requirements.md` | Modify | Current framework requirements and non-goals | Per-product PRD |
 | `spec/tasks.md` | Modify | Future work list | Current change checklist |
 | `spec/devlog.md` | Modify | Project-level change log | Detailed implementation log |
 | `openspec/specs/sdd-framework/spec.md` | Modify | Accepted SDD capabilities | Current change task list |
@@ -68,6 +77,8 @@
 | E | AC-6, AC-7 | `scripts/validate-change.sh`, `openspec/specs/sdd-framework/spec.md` |
 | F | AC-8 | `openspec validate --specs --strict --no-interactive`, `scripts/validate-change.sh openspec/changes/strengthen-vibe-coding-closed-loop`, `rg ...` |
 | G | AC-1, AC-2, AC-3, AC-4, AC-5 | `skills/vibe-sdd-workflow/SKILL.md`, `skills/vibe-sdd-workflow/references/`, `skills/vibe-sdd-workflow/evals/evals.json`, `AGENTS.md`, `README.md` |
+| H | AC-2, AC-3, AC-6, AC-7, AC-8 | `docs/sdd/framework-boundaries.md`, `docs/sdd/conventions/rest-envelope.md`, `scripts/validate-framework.sh`, `spec/requirements.md`, `spec/structure.md` |
+| I | AC-1, AC-7, AC-11 | `AGENTS.md`, `CLAUDE.md`, `README.md`, `skills/vibe-sdd-workflow/SKILL.md`, `docs/sdd/framework-boundaries.md`, `spec/design.md` |
 
 ## Tasks
 
@@ -169,6 +180,51 @@
 - [x] Step 2: Add behavior eval prompts for requirement, frontend, API contract, AI agent, debugging, and secret-risk cases.
 - [x] Step 3: Register the skill in project entry docs and long-term specs.
 - [x] Step 4: Run OpenSpec and change validators again after registration.
+
+### Task 7: Framework Boundary Audit And Integrity Check
+
+**Files:**
+- Create: `docs/sdd/framework-boundaries.md`
+- Create: `docs/sdd/conventions/rest-envelope.md`
+- Create: `scripts/validate-framework.sh`
+- Modify: `README.md`
+- Modify: `docs/sdd/harness-engineering.md`
+- Modify: `spec/requirements.md`
+- Modify: `spec/design.md`
+- Modify: `spec/structure.md`
+- Modify: `spec/tasks.md`
+- Modify: `spec/devlog.md`
+- Modify: `openspec/specs/sdd-framework/spec.md`
+- Modify: `openspec/changes/strengthen-vibe-coding-closed-loop/specs/sdd-framework/spec.md`
+
+- [x] Step 1: Document framework-vs-product boundaries and file value map.
+- [x] Step 2: Add the missing backend REST envelope convention referenced by templates/specs.
+- [x] Step 3: Add a framework validation script for required files, stale references, and product-code boundary checks.
+- [x] Step 4: Update README, project specs, accepted specs, and devlog.
+- [x] Step 5: Run OpenSpec, change, framework, and archive-ready validations.
+
+### Task 8: Rule Noise Reduction And Entry Priority
+
+**Files:**
+- Modify: `AGENTS.md`
+- Modify: `CLAUDE.md`
+- Modify: `README.md`
+- Modify: `skills/vibe-sdd-workflow/SKILL.md`
+- Modify: `docs/sdd/framework-boundaries.md`
+- Modify: `spec/requirements.md`
+- Modify: `spec/design.md`
+- Modify: `spec/tasks.md`
+- Modify: `spec/devlog.md`
+- Modify: `openspec/specs/sdd-framework/spec.md`
+- Modify: `openspec/changes/strengthen-vibe-coding-closed-loop/specs/sdd-framework/spec.md`
+- Modify: `openspec/changes/strengthen-vibe-coding-closed-loop/proposal.md`
+- Modify: `openspec/changes/strengthen-vibe-coding-closed-loop/tasks.md`
+
+- [x] Step 1: Compress `AGENTS.md` so it states only hard constraints, lane routing, the single workflow skill handoff, and completion evidence.
+- [x] Step 2: Compress `CLAUDE.md` so it adapts shared rules to Claude Code mechanisms without repeating common constraints.
+- [x] Step 3: Update `skills/vibe-sdd-workflow/SKILL.md` with an explicit task routing table and single-controller statement.
+- [x] Step 4: Reposition `README.md` and `docs/sdd/framework-boundaries.md` as human/reference material, not first AI execution sources.
+- [x] Step 5: Sync durable spec, current delta, proposal/tasks status, then run framework/change/OpenSpec validations.
 
 ## Stop Conditions
 

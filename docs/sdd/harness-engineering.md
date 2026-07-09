@@ -16,6 +16,8 @@ Harness engineering 的核心不是写一个更长的提示词，而是给 agent
 | 验证闭环 | 每个 `plan.md` 的验证命令与完成前自检 |
 | 模块闭环 | `docs/sdd/module-closed-loop.md` + `plan.md` 模块闭环表 |
 | 归档门禁 | `scripts/validate-change.sh --archive-ready <change-dir>` |
+| 框架体检 | `scripts/validate-framework.sh` |
+| 框架边界 | `docs/sdd/framework-boundaries.md` |
 
 ## 2. 设计原则
 
@@ -54,6 +56,7 @@ Harness engineering 的核心不是写一个更长的提示词，而是给 agent
 | 行为硬约束 | `AGENTS.md` / `CLAUDE.md` | Layer 3 状态面板 |
 | 任务结构 | `openspec/changes/<change>/plan.md` | 模块闭环表 |
 | 归档状态 | proposal / tasks / plan | `scripts/validate-change.sh --archive-ready` |
+| 框架完整性 | required docs / skills / scripts / product placeholders | `scripts/validate-framework.sh` |
 
 优先把高频失败模式变成模板字段或脚本检查。只有无法机械检查的判断，才保留为自然语言规则。
 

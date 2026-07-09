@@ -2,6 +2,20 @@
 
 ## ADDED Requirements
 
+### Requirement: Rule priority and reference layering
+
+The repository SHALL distinguish control files, fact files, reference files, and validation files so agents do not treat every document as an equal hard rule source.
+
+#### Scenario: Agent chooses what to read
+
+- **GIVEN** Codex or Claude starts a task in the repository
+- **WHEN** it determines the required context
+- **THEN** it treats `AGENTS.md` / `CLAUDE.md` as entry and routing files
+- **AND** it treats `skills/vibe-sdd-workflow/SKILL.md` as the blocking workflow controller for product development, frontend, API, AI agent, project-convention, and quality-gate tasks
+- **AND** it treats `spec/` and the current `openspec/changes/<change>/` as current facts
+- **AND** it treats `docs/sdd/` and `docs/templates/` as routed references rather than first execution sources
+- **AND** it uses scripts and OpenSpec validation as completion gates
+
 ### Requirement: Module closed-loop execution
 
 Standard lane and strict lane changes SHALL be planned and executed as one or more module closed loops. Each module SHALL map to acceptance criteria, file responsibilities, verification commands or manual checks, proof pointers, and a completion decision.
@@ -70,3 +84,22 @@ The repository SHALL provide a reusable `skills/vibe-sdd-workflow/` skill that t
 - **GIVEN** maintainers want to check whether the skill prevents common vibe coding drift
 - **WHEN** they inspect `skills/vibe-sdd-workflow/evals/evals.json`
 - **THEN** it includes prompts for missing PRD, missing frontend standards, missing API contract, missing AI agent harness, repeated blind debugging, and frontend secret exposure
+
+### Requirement: Framework boundary and integrity validation
+
+The repository SHALL distinguish framework assets from future product assets. Framework rules, specs, templates, skills, and validators SHALL remain separate from concrete product code. The repository SHALL provide `docs/sdd/framework-boundaries.md` and `scripts/validate-framework.sh` to document and check this boundary.
+
+#### Scenario: Template integrity is checked
+
+- **GIVEN** maintainers need to validate the framework template itself
+- **WHEN** `scripts/validate-framework.sh` is run
+- **THEN** it checks required entry, spec, SDD, template, skill, OpenSpec, and script files
+- **AND** it fails on stale active references such as removed template names
+- **AND** it fails when placeholder product directories contain product code during template mode
+
+#### Scenario: Template becomes a product repository
+
+- **GIVEN** a real product starts adding code under `backend/`, `frontend/`, or `prototype/`
+- **WHEN** maintainers intentionally validate with product code present
+- **THEN** `scripts/validate-framework.sh --allow-product-code` can be used
+- **AND** project-level specs and structure docs are expected to describe the product boundary

@@ -39,6 +39,8 @@
 | AC-6 | 新增 scripts/validate-change.sh | shell 校验能力有限 |
 | AC-7 | 更新 accepted spec | spec 过细可能频繁变更 |
 | AC-8 | 运行验证命令并记录风险 | 文档类验证无法证明真实业务项目百分百遵守 |
+| AC-9 | 新增 framework-boundaries 文档，明确框架资产与产品占位目录 | 增加一个说明文档 |
+| AC-10 | 新增 validate-framework.sh，检查必需文件、陈旧引用和产品代码越界 | 模板转产品后需要使用 `--allow-product-code` |
 
 ## 任务 Lane
 
@@ -96,6 +98,7 @@ AI agent 任务必须声明最小 harness 包：
 
 - 运行 OpenSpec spec 校验。
 - 运行新增脚本的结构检查和 archive-ready 检查。
+- 运行框架体检脚本，检查必需文件、陈旧引用和模板阶段产品代码边界。
 - 用 `rg` 检查关键规则是否出现在入口、模板、文档、spec 中。
 - 用 `git status --short` 检查改动范围。
 

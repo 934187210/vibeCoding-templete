@@ -45,3 +45,19 @@
 - [x] G3. 新增 skill 行为 eval prompts。
 - [x] G4. 在入口文档、项目结构和长期 spec 中登记该 skill。
 - [x] G5. 重新运行 OpenSpec 与 change 校验。
+
+## Module H：框架边界审计与体检
+
+- [x] H1. 新增框架与产品代码边界说明，记录核心文件价值。
+- [x] H2. 补齐缺失的后端 `rest-envelope` 规范。
+- [x] H3. 新增框架体检脚本，检查必需文件、断链和产品代码越界。
+- [x] H4. 更新 README、spec、accepted spec 和 devlog。
+- [x] H5. 重新运行 OpenSpec、change、framework 和 archive-ready 校验。
+
+## Module I：规则降噪与入口定权
+
+- [x] I1. 压缩 `AGENTS.md`，让它只承担入口、铁律、lane 路由和完成标准。
+- [x] I2. 收敛 `CLAUDE.md`，只保留 Claude Code 对共享规则的机制映射。
+- [x] I3. 强化 `skills/vibe-sdd-workflow/SKILL.md` 的唯一流程主控地位，并补充任务路由表。
+- [x] I4. 将 `README.md` 和 `docs/sdd/framework-boundaries.md` 定位为人类说明和解释资料，而不是 AI 第一执行入口。
+- [x] I5. 同步 `spec/`、accepted spec、当前 delta、devlog，并重新运行 framework/change/OpenSpec 校验。
