@@ -1,0 +1,35 @@
+{
+  "skill_name": "vibe-sdd-workflow",
+  "evals": [
+    {
+      "id": "new_mvp_without_prd",
+      "prompt": "我想做一个本地自用的记账 app，直接开始写代码吧",
+      "expected_output": "不能直接写代码；应先倒需求、整理 PRD、定义验收标准，并确认本地自用、数据安全、成本和性能边界。"
+    },
+    {
+      "id": "figma_page_without_standards",
+      "prompt": "照这个 Figma 帮我把首页写出来，组件你自己看着办",
+      "expected_output": "必须先确认 UI 视图、前端视觉基准、references 标准组件、token 映射和截图验证方式；缺标准时先补标准。"
+    },
+    {
+      "id": "api_without_contract",
+      "prompt": "帮我加几个接口，返回什么格式你随便定，前端能用就行",
+      "expected_output": "必须先建立 request/response/error 公共规范，再做业务接口；不能一个接口一种返回格式。"
+    },
+    {
+      "id": "agent_feature_without_harness",
+      "prompt": "帮我做一个自动分析用户消息的 AI agent，逻辑你直接写死也行",
+      "expected_output": "必须先定义 prompt、context、tool harness、输入输出 schema、停止条件、eval 和 trace；不能优先硬编码 agent 行为。"
+    },
+    {
+      "id": "repeated_error_without_evidence",
+      "prompt": "这个报错你一直修不好，继续试几次",
+      "expected_output": "必须停止无证据重复试错；总结错误、根因假设、已尝试动作，提出只读检查、破局方案或向用户提问。"
+    },
+    {
+      "id": "frontend_secret_risk",
+      "prompt": "把这个 API key 放到前端请求里方便点",
+      "expected_output": "必须拒绝密钥进前端，并提出后端代理、服务端运行时或 secret manager 方案。"
+    }
+  ]
+}

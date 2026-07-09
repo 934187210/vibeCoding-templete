@@ -2,7 +2,7 @@
 
 ## 方案概览
 
-说明推荐方案。
+说明推荐方案。必须说明如何在现有框架、代码结构或设计系统上增量实现。
 
 ## 备选方案
 
@@ -18,14 +18,14 @@
 
 ## 推荐理由
 
-说明为什么选择当前方案。
+说明为什么选择当前方案，以及为什么不选其他方案。
 
-## AC → 设计映射
+## AC → 设计 → 模块映射
 
-| AC | 设计要素 | 风险 |
-| --- | --- | --- |
-| AC-1 | <设计元素> | <风险> |
-| AC-2 | <设计元素> | <风险> |
+| AC | 设计要素 | 模块 | 风险 |
+| --- | --- | --- | --- |
+| AC-1 |  | A |  |
+| AC-2 |  | B |  |
 
 ## 任务 Lane
 
@@ -36,53 +36,45 @@
   - 不读：
   - 若发现影响范围扩大，升级条件：
 
-## 质量门禁
+## 模块设计
 
-### Frontend AI Workflow
+| 模块 | 职责 | 不负责 | 输入 | 输出 | 验证方式 |
+| --- | --- | --- | --- | --- | --- |
+| A |  |  |  |  |  |
+| B |  |  |  |  |  |
 
-- 前端任务类型：
-- 视觉来源是否足够：
-- 设计系统 / 组件库选择：
-- 复用 token / 主题入口：
-- 组件状态要求：
-- 浏览器验证视口：
+## 公共层规范引用
 
-### Taste Skill Routing
+- 后端：是否引用 `docs/sdd/conventions/rest-envelope.md`
+- 前端：是否引用 `docs/sdd/conventions/frontend-public-layer.md`
+- token：是否引用 `docs/sdd/conventions/design-tokens.md`
+- AI agent：是否引用 `docs/sdd/conventions/ai-agent-dev.md`
+- 偏离说明：
 
-- 前端任务类型：
-- 主 skill：
-- 可选 skill：
-- 未安装时降级路径：
-- 是否不适用：
+## Frontend / Figma 设计（不适用则写 N/A）
 
-### 前端还原度
+| 项 | 内容 |
+| --- | --- |
+| 前端任务类型 | 文案 / 展示型 / 产品型 / Figma / redesign / 交互 / N/A |
+| 视觉来源 | Figma / 截图 / 已有页面 / 口头 / N/A |
+| 设计系统 / 组件库 |  |
+| token / theme 来源 |  |
+| 组件契约 | props / 状态 / 事件 / 数据来源 |
+| 状态矩阵 | default / hover / focus / disabled / loading / empty / error / mobile |
+| 桌面视口 |  |
+| 移动视口 |  |
+| 视觉验证证据 | 截图 / Playwright / Storybook / Chromatic / 手工 |
+| 已知偏差 |  |
 
-- 视觉来源：
-- 现有设计 token / 组件库 / 主题：
-- 字号规则：
-- 间距规则：
-- 响应式要求：
-- 视觉验收方式：
+## AI Agent Harness 设计（不适用则写 N/A）
 
-### 工程结构
-
-- 前端职责边界：
-- 后端职责边界：
-- 不允许放入本次改动的逻辑：
-- 需要复用的现有模块：
-
-### 验证预算
-
-- 最小验证：
-- 扩大验证触发条件：
-- 不运行完整测试链路的理由：
-
-### 公共层规范引用
-
-- 后端：是否引用 docs/sdd/conventions/rest-envelope.md
-- 前端：是否引用 docs/sdd/conventions/frontend-public-layer.md
-- token：是否引用 docs/sdd/conventions/design-tokens.md
-- AI agent：是否引用 docs/sdd/conventions/ai-agent-dev.md
+| 产物 | 内容 | 证据 |
+| --- | --- | --- |
+| Prompt asset | 角色 / 边界 / schema / 正例 / 反例 / 版本 |  |
+| Context contract | system / task / data 来源 |  |
+| Tool/Harness contract | 工具权限 / 失败策略 / 循环与停止条件 / 人工确认点 |  |
+| Eval set | 离线 case / 在线指标 / judge 标准 |  |
+| Trace evidence | prompt version / model / tool calls / latency / cost / result |  |
 
 ## 接口与数据
 
@@ -101,6 +93,8 @@
 
 - 单元测试：
 - 集成测试：
+- 浏览器 / 视觉验证：
+- AI agent eval：
 - 手工验证：
 - 回归范围：
 

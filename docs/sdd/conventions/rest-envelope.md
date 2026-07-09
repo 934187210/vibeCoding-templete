@@ -1,130 +1,137 @@
-# 后端统一响应封装（REST Envelope）
+# 后端 REST Envelope 规范
 
-本文档定义后端 API 的统一响应封装。它是前后端约定的公共层，业务项目应直接采用或显式说明偏离理由。
+本文定义业务项目默认的后端 request / response / error 公共契约。目标是避免一个接口一种返回格式，让前端 API client、notification、loading / empty / error 状态可以统一处理。
 
-## 1. 三段封装
+本文件是框架模板规范，不绑定具体后端框架。业务项目可按技术栈改写实现，但偏离本契约时必须在 change design 中说明理由。
 
-```typescript
-// 成功
+## 1. Response Envelope
+
+所有 JSON API 默认返回三段式 envelope：
+
+```json
 {
-  "data": { "id": "u_1", "name": "Alice" },
+  "data": null,
   "error": null,
-  "meta": { "requestId": "req_abc123", "timestamp": "2026-07-02T10:00:00Z" }
+  "meta": {
+    "requestId": "req_...",
+    "timestamp": "2026-07-08T12:00:00.000Z"
+  }
 }
+```
 
-// 失败（data 与 error 互斥）
+规则：
+
+- 成功时 `data` 有值，`error` 为 `null`。
+- 失败时 `error` 有值，`data` 为 `null`。
+- `meta.requestId` 必须存在，用于排查和前端错误提示。
+- `meta.timestamp` 使用 ISO 8601 UTC 字符串。
+- 不允许同一个响应同时返回非空 `data` 和非空 `error`。
+
+## 2. 成功响应
+
+单对象：
+
+```json
+{
+  "data": {
+    "id": "user_1",
+    "name": "Ada"
+  },
+  "error": null,
+  "meta": {
+    "requestId": "req_123",
+    "timestamp": "2026-07-08T12:00:00.000Z"
+  }
+}
+```
+
+列表：
+
+```json
+{
+  "data": {
+    "items": [],
+    "pageInfo": {
+      "page": 1,
+      "pageSize": 20,
+      "total": 0,
+      "hasNextPage": false
+    }
+  },
+  "error": null,
+  "meta": {
+    "requestId": "req_123",
+    "timestamp": "2026-07-08T12:00:00.000Z"
+  }
+}
+```
+
+## 3. Error Payload
+
+失败响应使用统一 error payload：
+
+```json
 {
   "data": null,
   "error": {
-    "type": "https://errors.example.com/not-found",
-    "title": "Not Found",
-    "status": 404,
-    "code": "USER_NOT_FOUND",
-    "detail": "用户 u_1 不存在",
-    "instance": "/api/users/u_1",
+    "type": "validation_error",
+    "title": "Invalid request",
+    "status": 400,
+    "code": "400_VALIDATION_FAILED",
+    "detail": "Email is required.",
+    "instance": "/api/users",
     "validationErrors": [
-      { "field": "email", "code": "INVALID_FORMAT", "message": "邮箱格式错误" }
+      {
+        "field": "email",
+        "code": "required",
+        "message": "Email is required."
+      }
     ]
   },
-  "meta": { "requestId": "req_abc123", "timestamp": "2026-07-02T10:00:00Z" }
+  "meta": {
+    "requestId": "req_123",
+    "timestamp": "2026-07-08T12:00:00.000Z"
+  }
 }
 ```
 
-## 2. 硬规则
+## 4. Error Code 分层
 
-- `data` 与 `error` **互斥**，任何响应只出现一个。
-- `meta.requestId` 必填，用于日志关联。
-- HTTP status code 必须与 `error.status` 一致。
-- 列表接口 `data` 必须包成 `{ items: [...], pageInfo: {...} }`，不直接返回数组。
-- 时间戳统一 ISO 8601 + UTC。
-- `error.validationErrors` 用于字段级表单错误，可选，仅在 4000 错误时存在；形状为 `{ field, code, message }[]`。
+| 范围 | 含义 | 示例 |
+| --- | --- | --- |
+| `400_*` | 请求参数、表单校验、业务输入错误 | `400_VALIDATION_FAILED` |
+| `401_*` | 未登录、token 失效 | `401_UNAUTHENTICATED` |
+| `403_*` | 无权限、越权访问 | `403_FORBIDDEN` |
+| `404_*` | 资源不存在 | `404_NOT_FOUND` |
+| `409_*` | 状态冲突、重复提交 | `409_CONFLICT` |
+| `500_*` | 服务端内部错误 | `500_INTERNAL_ERROR` |
+| `502_*` | 外部依赖失败 | `502_UPSTREAM_ERROR` |
+| `503_*` | 服务暂不可用、限流、维护 | `503_UNAVAILABLE` |
 
-## 3. 错误码体系
+## 5. Request 规范
 
-```text
-4xxx 客户端错误
-  4000 通用参数错误
-  4001 鉴权失败
-  4003 权限不足
-  4004 资源不存在
-  4009 限流
+- GET：查询参数必须可序列化，复杂过滤条件应有 schema。
+- POST / PUT / PATCH：请求体必须有 DTO/schema。
+- DELETE：明确是否幂等，涉及不可逆操作时需要人工确认或二次确认。
+- 列表接口统一支持分页约定，默认 `page` / `pageSize`。
+- 所有写操作必须明确成功状态和失败错误码。
 
-5xxx 服务端错误
-  5000 通用错误（隐藏实现细节）
-  5001 上游失败
-  5003 数据库错误
+## 6. 前端契约
 
-6xxx 业务域错误（按项目扩展）
-  6001 用户已存在
-  6002 订单已支付
+前端必须通过统一 API client 解 envelope：
 
-4000 系列错误允许携带 `validationErrors` 用于字段级表单提示。
-```
+- 成功时返回 `data`。
+- 失败时抛出统一 `ApiError`。
+- 4xx 映射 warning 或字段错误。
+- 5xx 映射 error notification，并展示或记录 `requestId`。
 
-## 4. Express 实现片段
+对应前端规范见 `docs/sdd/conventions/frontend-public-layer.md`。
 
-```typescript
-import type { Request, Response, NextFunction, RequestHandler } from 'express';
-import { randomUUID } from 'node:crypto';
+## 7. 校验清单
 
-export interface ApiResponse<T> { data: T | null; error: ApiErrorPayload | null; meta: { requestId: string; timestamp: string } }
-export interface ApiErrorPayload { type: string; title: string; status: number; code: string; detail: string; instance: string; validationErrors?: Array<{ field: string; code: string; message: string }> }
-
-export class BusinessError extends Error {
-  constructor(
-    public code: string,
-    public status: number,
-    public userMessage: string,
-    public title?: string,
-  ) { super(userMessage); }
-}
-
-// withEnvelope(handler)
-export function withEnvelope<T>(handler: RequestHandler) {
-  return async (req, res, next) => {
-    try {
-      await handler(req, res, next);
-    } catch (err) {
-      next(err);
-    }
-  };
-}
-
-// 全局错误处理
-export function errorHandler(err: any, req: Request, res: Response, next: NextFunction) {
-  const requestId = (req as any).id ?? randomUUID();
-  const status = err.status ?? 500;
-  const code = err.code ?? (status >= 500 ? 'INTERNAL_ERROR' : 'BAD_REQUEST');
-
-  res.status(status).json({
-    data: null,
-    error: {
-      type: `https://errors.example.com/${code.toLowerCase()}`,
-      title: err.title ?? 'Error',
-      status,
-      code,
-      detail: err.message ?? 'Unexpected error',
-      instance: req.originalUrl,
-    },
-    meta: { requestId, timestamp: new Date().toISOString() },
-  });
-}
-```
-
-## 5. NestJS / Fastify / 其他框架适配
-
-本文档以 Express 为示例。其他框架的适配要点：
-
-- 全局异常过滤器统一包装成 envelope。
-- 拦截器在响应返回前补 `meta`。
-- DTO 校验失败映射为 4000 错误。
-- 上游 / 数据库异常统一映射为 500x 错误，**不暴露内部细节**。
-
-## 6. 校验清单
-
-- [ ] 每个 controller 都走 withEnvelope
-- [ ] errorHandler 是最末中间件
-- [ ] 所有 throw 出去的 error 都带 code
-- [ ] 列表接口返回 `{ items, pageInfo }`
-- [ ] 业务异常使用 BusinessError
-- [ ] meta.requestId 始终存在
+- [ ] 所有接口返回 envelope。
+- [ ] `meta.requestId` 始终存在。
+- [ ] `data` 和 `error` 互斥。
+- [ ] 所有失败都有稳定 `code`。
+- [ ] 列表接口返回 `items` + `pageInfo`。
+- [ ] 前端通过统一 API client 消费 envelope。

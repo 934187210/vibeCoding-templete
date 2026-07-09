@@ -34,3 +34,23 @@
   - 硬约束遵循：✅（"不确定要问，不要猜" 在本次单任务中无歧义，未触发；"完成前必须验证" 已通过 openspec validate + rg 校验闭环）
   - 证据提供：✅（每次工具调用都有具体路径 + rg 输出）
   - 备注：本验证是"会话内自检"，更可信的 cross-session 验证需要在新会话中重复执行一遍同样的小任务，对比硬约束遵循率。
+
+## 2026-07-07
+
+- 强化 vibe coding 闭环：
+  - 新增 `docs/sdd/module-closed-loop.md`，把 standard / strict lane 的执行单位定义为 AC → 模块 → 任务 → 证据闭环。
+  - 更新 `AGENTS.md` / `CLAUDE.md` / `openspec/config.yaml`，要求当前 change 的 `plan.md` 模块任务、证据指针和 plan drift 处理。
+  - 升级 change 模板，补充模块闭环表、Figma/前端状态矩阵、公共层引用、AI agent prompt/context/tool-harness/eval/trace 五件套。
+  - 新增 `scripts/validate-change.sh`，支持 change 结构检查和 `--archive-ready` 归档门禁。
+  - 新增 `skills/vibe-sdd-workflow/`，把“定图纸、打地基、立规矩”沉淀为强管控 skill；缺 spec 同步、前端标准、公共层优先或 AI agent harness 时阻断业务实现。
+  - 新增 `docs/sdd/framework-boundaries.md` 和 `scripts/validate-framework.sh`，明确框架资产与未来产品代码边界，并检查必需文件、陈旧引用和模板阶段产品代码越界。
+  - 补齐 `docs/sdd/conventions/rest-envelope.md`，修复后端公共层规范被模板和 accepted spec 引用但文件缺失的问题。
+
+## 2026-07-09
+
+- 收敛规则入口，降低 agent 执行歧义：
+  - 压缩 `AGENTS.md`，只保留项目内优先级、铁律、lane 路由、状态面板和完成标准。
+  - 压缩 `CLAUDE.md`，只保留 Claude Code 对共享规则的机制映射，不再重复维护通用约束。
+  - 强化 `skills/vibe-sdd-workflow/SKILL.md` 的唯一流程主控定位，并新增任务路由表。
+  - 将 `README.md` 定位为人类快速说明，将 `docs/sdd/` 和 `docs/templates/` 定位为按需解释资料。
+  - 在 `docs/sdd/framework-boundaries.md` 中新增控制面、事实面、解释面和校验面分层，避免所有文档被 agent 当成同级强规则。

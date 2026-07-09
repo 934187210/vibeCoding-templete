@@ -74,6 +74,7 @@ Harness = 执行环境（"在哪做、做完怎么验"）
 | 单次上下文 | 当前任务 | openspec/changes/<c>/ |
 | 验证闭环 | 怎么证明做对 | plan.md 验证命令 + AC 证据 |
 | 反馈环 | 错误回流 | eval 集 + devlog |
+| Trace | 复盘 agent 行为 | prompt version / model / tool calls / latency / cost / result |
 
 ## 4. 评测（Eval）
 
@@ -97,6 +98,20 @@ Harness = 执行环境（"在哪做、做完怎么验"）
 - 上线前必跑
 - 每两周回归一次
 
+### 4.4 最小 AI Agent Harness 包
+
+任何新增或修改 AI agent 功能的 change，都必须在 design 或 plan 中写明：
+
+| 产物 | 必填内容 | 证据 |
+| --- | --- | --- |
+| Prompt asset | 角色、边界、输入输出 schema、正例、反例、版本号 | prompt 文件路径或模板片段 |
+| Context contract | system / task / data 三层来源，哪些可变、哪些持久 | 文档路径或检索策略 |
+| Tool/Harness contract | 工具权限、失败策略、循环/停止条件、人工确认点 | 工具清单或 harness 配置 |
+| Eval set | 离线 case、在线指标或 judge 标准 | eval 文件、命令或指标说明 |
+| Trace evidence | prompt version、model、tool calls、latency、cost、result | trace ID、日志字段或观测方案 |
+
+没有 eval 或 trace 的 agent 功能只能算原型，不能按生产功能宣布完成。
+
 ## 5. 工具链选型
 
 | 用途 | 推荐 |
@@ -113,7 +128,7 @@ Harness = 执行环境（"在哪做、做完怎么验"）
 ## 6. 在 SDD 流程中的位置
 
 - 在 proposal 阶段：识别是否是 AI agent 任务，写明 prompt / context / harness / eval 四件套
-- 在 design 阶段：写明 prompt 模式、context 来源、harness 文件清单、eval 计划
-- 在 plan 阶段：每个 Task 必须可独立验证（离线 case / 在线指标 / 单元测试）
+- 在 design 阶段：写明 prompt 模式、context 来源、harness 文件清单、eval 计划和 trace 字段
+- 在 plan 阶段：每个 Task 必须可独立验证（离线 case / 在线指标 / 单元测试），并归入模块闭环
 
 详见 `docs/sdd/conventions/checklist.md` 交付前自检。
