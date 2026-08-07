@@ -9,6 +9,7 @@ Harness engineering 的核心不是写一个更长的提示词，而是给 agent
 | 入口提示词 | `AGENTS.md` |
 | 长期项目上下文 | `spec/` |
 | 单次变更上下文 | `openspec/changes/<change>/` |
+| 跨会话恢复快照 | `HANDOFF.md` |
 | 当前能力规格 | `openspec/specs/` |
 | 行为原则 | `docs/sdd/interaction-principles.md` |
 | 执行流程 | `docs/sdd/workflow.md` |
@@ -42,6 +43,7 @@ Harness engineering 的核心不是写一个更长的提示词，而是给 agent
 ## 3. 对 agent 的要求
 
 - 先读磁盘上下文，再回答或修改。
+- 任务开始先读 HANDOFF；验证完成后更新 HANDOFF。
 - 不确定时问用户。
 - 动手前做自评。
 - 遇到失败先找根因。
@@ -57,6 +59,7 @@ Harness engineering 的核心不是写一个更长的提示词，而是给 agent
 | 任务结构 | `openspec/changes/<change>/plan.md` | 模块闭环表 |
 | 归档状态 | proposal / tasks / plan | `scripts/validate-change.sh --archive-ready` |
 | 框架完整性 | required docs / skills / scripts / product placeholders | `scripts/validate-framework.sh` |
+| 交接完整性 | HANDOFF 必需章节 / 基础格式 | `scripts/validate-framework.sh` |
 
 优先把高频失败模式变成模板字段或脚本检查。只有无法机械检查的判断，才保留为自然语言规则。
 

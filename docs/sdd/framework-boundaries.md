@@ -31,6 +31,7 @@
 | --- | --- | --- | --- |
 | 控制面 | `AGENTS.md`、`CLAUDE.md`、`skills/vibe-sdd-workflow/SKILL.md` | 决定能不能开工、读哪些上下文、何时阻断 | 入口必读或按任务触发 |
 | 事实面 | `spec/`、当前 `openspec/changes/<change>/` | 记录当前需求、设计、任务、状态、AC 和证据 | standard / strict 必读 |
+| 交接面 | `HANDOFF.md` | 提供最近一次任务的状态摘要和下一次入口 | 每次任务开始读取；不得覆盖事实面 |
 | 解释面 | `docs/sdd/`、`docs/templates/` | 解释原则、模板和专题规范 | 由 skill 或 plan 按需读取 |
 | 校验面 | `scripts/`、OpenSpec validate | 把关键规则变成可执行检查 | 完成前运行 |
 
@@ -43,6 +44,7 @@
 | `AGENTS.md` | 必须保留 | Codex 和通用 agent 的最短入口 |
 | `CLAUDE.md` | 必须保留 | Claude Code 适配层 |
 | `AGENT.md` | 可保留 | 单数文件名兼容入口 |
+| `HANDOFF.md` | 必须保留 | 最近一次任务的跨会话恢复快照，不保存历史 |
 | `README.md` | 必须保留 | 人类快速理解和启动入口 |
 | `spec/requirements.md` | 必须保留 | 框架级长期需求，不写业务 PRD |
 | `spec/design.md` | 必须保留 | 框架级长期架构决策 |
@@ -77,6 +79,7 @@
 
 - `AGENTS.md`
 - `CLAUDE.md`
+- `HANDOFF.md`
 - `spec/`
 - `docs/sdd/`
 - `docs/templates/`
@@ -105,10 +108,11 @@ agent 不应默认读取全部文件。
 推荐入口顺序：
 
 1. `AGENTS.md`
-2. `skills/vibe-sdd-workflow/SKILL.md`，当任务涉及产品开发、前端、API、AI agent 或项目规范。
-3. `spec/` 和当前 `openspec/changes/<change>/`，当任务进入 standard / strict lane。
-4. skill 路由到的 `references/` 或 `docs/sdd/` 专题文档。
-5. 验证脚本和 OpenSpec 校验命令。
+2. `HANDOFF.md`，用于恢复上一次任务摘要。
+3. `skills/vibe-sdd-workflow/SKILL.md`，当任务涉及产品开发、前端、API、AI agent 或项目规范。
+4. `spec/` 和当前 `openspec/changes/<change>/`，当任务进入 standard / strict lane。
+5. skill 路由到的 `references/` 或 `docs/sdd/` 专题文档。
+6. 验证脚本和 OpenSpec 校验命令。
 
 archive 和 `docs/superpowers/` 默认不读，除非用户追溯历史决策。
 

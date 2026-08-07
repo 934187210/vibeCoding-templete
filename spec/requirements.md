@@ -24,10 +24,12 @@
 - 建立可复用模板：proposal、design、tasks、plan、AC checklist、agent prompt library。
 - 建立可执行校验：OpenSpec 校验、change archive-ready 校验和 framework integrity 校验。
 - 建立规则分层：入口和 skill 管控制，spec/change 管事实，docs/templates 管解释，scripts 管硬校验。
+- 建立跨会话交接快照：根目录 `HANDOFF.md` 记录最新任务状态、证据、风险和下一步，并由 Codex / Claude 共享流程使用。
 
 ## 4. 非功能需求
 
 - **可恢复**：会话中断后，新 agent 能通过磁盘文件恢复上下文。
+- **低噪声交接**：HANDOFF 只保留最新快照，历史细节继续由 OpenSpec、devlog 和 Git 保存。
 - **可审计**：每次变更都能追溯目标、设计、计划、验证和归档。
 - **可验证**：每次完成都要有验证证据或明确说明未验证风险。
 - **低耦合**：入口规则短，主流程集中在 skill，详细解释按需进入文档和模板。
@@ -49,3 +51,4 @@
 - 新需求能被放入 `openspec/changes/<change>/` 并形成闭环。
 - 交互原则能直接约束模型在不确定、改动前、部署失败时的行为。
 - 框架体检能发现缺失必需文件、陈旧引用和模板阶段的产品代码越界。
+- 新会话能从 HANDOFF 恢复上次任务，而不把交接摘要误当成规则或历史事实源。

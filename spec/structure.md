@@ -4,6 +4,7 @@
 .
 ├── AGENTS.md                         # Codex/通用 agent 短入口、铁律和 lane 路由
 ├── AGENT.md                          # 单数兼容入口，指向 AGENTS.md
+├── HANDOFF.md                         # 最新任务跨会话交接快照，不保存历史
 ├── README.md                         # 人类快速说明，不作为 AI 第一执行入口
 ├── docs/
 │   ├── sdd/                          # 按需解释资料和专题规范
@@ -57,3 +58,5 @@
 │   └── validate-framework.sh         # 框架完整性和产品边界校验
 └── prototype/
 ```
+
+`HANDOFF.md` 是唯一的当前交接入口。它只保存最近一次任务的可恢复摘要；完整历史、设计、任务和验证证据分别保留在 `openspec/changes/`、`spec/devlog.md` 和 Git 中。

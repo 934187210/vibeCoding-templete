@@ -9,6 +9,7 @@
 - 用 `spec/` 管项目级长期需求、设计、任务和日志。
 - 用 `openspec/changes/<change>/` 管单次变更的 proposal、design、spec、plan、tasks。
 - 用 `AGENTS.md` 给 Codex / Claude 兼容 agent 提供短入口、铁律和 lane 路由。
+- 用根目录 `HANDOFF.md` 保存最新一次任务的跨会话交接快照，帮助下一次 agent 恢复上下文。
 - 用 `skills/vibe-sdd-workflow/` 作为唯一强流程主控，把“定图纸、打地基、立规矩”变成写代码前的阻断门禁。
 - 用 `docs/sdd/` 保存解释性资料、专题规范和背景原则，按需读取，避免把所有文档都变成同级强规则。
 - 用 `docs/sdd/framework-boundaries.md` 区分框架资产和未来产品代码，避免模板提前产品化。
@@ -37,6 +38,7 @@ cp docs/templates/change-plan.md openspec/changes/<change-name>/plan.md
 
 ```text
 AGENTS.md
+  -> HANDOFF.md（恢复摘要，不覆盖规则）
   -> skills/vibe-sdd-workflow/SKILL.md
   -> spec/ + 当前 openspec/changes/<change>/
   -> 按 skill 路由读取 docs/sdd 或 references
@@ -44,6 +46,8 @@ AGENTS.md
 ```
 
 standard lane 和 strict lane 需要在 `plan.md` 中按模块闭环推进：每个模块绑定 AC、文件职责、验证命令、证据指针和完成判定。详见 `docs/sdd/module-closed-loop.md`。
+
+每次任务完成或阻塞时，agent 在验证后覆盖更新 `HANDOFF.md`。它只保存最新快照，历史细节仍在 OpenSpec、`spec/devlog.md` 和 Git 中。
 
 归档前建议运行：
 
@@ -69,6 +73,7 @@ scripts/validate-framework.sh --allow-product-code
 .
 ├── AGENTS.md
 ├── AGENT.md
+├── HANDOFF.md
 ├── README.md
 ├── docs/
 │   ├── sdd/
@@ -98,6 +103,7 @@ scripts/validate-framework.sh --allow-product-code
 - Context7：查询库、框架、SDK、CLI、云服务的当前文档。
 - validate-change：检查 OpenSpec change 结构与 archive-ready 状态。
 - validate-framework：检查模板必需文件、陈旧引用和产品代码边界。
+- HANDOFF：检查最新交接快照的必需章节和基础格式。
 
 ## 参考思想
 

@@ -20,9 +20,40 @@ require_dir() {
   [ -d "$1" ] || fail "missing required directory: $1"
 }
 
+validate_handoff() {
+  require_file "HANDOFF.md"
+
+  for heading in \
+    "# HANDOFF" \
+    "## 1. 本次任务" \
+    "## 2. 当前项目状态" \
+    "## 3. 关键决策与约束" \
+    "## 4. 验证证据" \
+    "## 5. 未解决问题与风险" \
+    "## 6. 下一次 AI 先做" \
+    "## 7. 用户待确认"
+  do
+    grep -Fqx "$heading" HANDOFF.md || fail "HANDOFF.md missing required section: $heading"
+  done
+
+  grep -Eq '^- 任务状态：(已完成|部分完成|阻塞)$' HANDOFF.md \
+    || fail "HANDOFF.md has invalid or missing task status"
+  grep -Eq '^- 完成时间：20[0-9]{2}-[0-9]{2}-[0-9]{2}$' HANDOFF.md \
+    || fail "HANDOFF.md has invalid or missing completion date"
+  grep -Eq '^- 当前 change：' HANDOFF.md \
+    || fail "HANDOFF.md has missing current change"
+  grep -Eq '^- 当前 lane：(fast|standard|strict)$' HANDOFF.md \
+    || fail "HANDOFF.md has invalid or missing lane"
+
+  if grep -Eq 'TODO:|TBD:|<填写[^>]*>|<待填写[^>]*>|待填写：|待补充：|请填写：' HANDOFF.md; then
+    fail "HANDOFF.md still contains template placeholders"
+  fi
+}
+
 for file in \
   AGENTS.md \
   CLAUDE.md \
+  HANDOFF.md \
   README.md \
   spec/requirements.md \
   spec/design.md \
@@ -50,6 +81,8 @@ for file in \
 do
   require_file "$file"
 done
+
+validate_handoff
 
 for dir in docs/sdd docs/templates skills openspec/specs openspec/changes scripts backend frontend prototype; do
   require_dir "$dir"
