@@ -20,3 +20,4 @@
 - [x] 补齐后端 REST envelope 规范，避免公共层文档断链。
 - [x] 新增框架边界说明和 `validate-framework.sh`，区分模板资产与未来产品代码。
 - [x] 收敛入口规则，明确 AGENTS/CLAUDE、skill、spec/change、docs/templates、scripts 的职责层级。
+- [x] 增加根目录 HANDOFF 快照机制，并接入 Codex / Claude 入口、主 skill 和框架校验。

@@ -26,6 +26,7 @@
 ## 2. 模块划分
 
 - **AGENTS.md**：Codex 和通用 agent 的短入口，包含项目内优先级、铁律、lane 路由和完成标准。
+- **HANDOFF.md**：最新一次任务的跨会话恢复快照，不承担规则定义或历史日志。
 - **CLAUDE.md**：Claude Code 机制适配层，只映射共享规则，不重复维护通用规则。
 - **spec/**：项目级长期需求、设计、任务、日志、目录结构。
 - **openspec/**：OpenSpec 规格和单次变更目录。
@@ -108,6 +109,12 @@
 - **放弃**：让 README、AGENTS、skill、SDD 文档和模板同时承担同级强规则职责。
 - **理由**：Codex / Claude 这类 agent 会受上下文预算、触发路径和规则重复影响。入口越多、规则越平级，越容易出现读了部分文档但漏执行关键门禁。分层定权能减少规则模糊，并让脚本承担最终硬校验。
 
+### 决策 11：单份最新 HANDOFF 快照
+
+- **选择**：在根目录维护一份最新 `HANDOFF.md`；任务开始读取，验证完成或阻塞时更新；历史继续由 OpenSpec、`spec/devlog.md` 和 Git 保存。
+- **放弃**：把当前状态全部追加到 devlog，或在每个 change 中复制一份 handoff。
+- **理由**：新会话需要一个明确、低噪声的恢复入口，但不能再引入一套平行历史事实系统。根目录单份快照兼顾可恢复性和规则降噪。
+
 ## 4. 验证策略
 
 - 文档变更：检查目录、链接、模板字段、术语一致性。
@@ -118,6 +125,7 @@
 - 强管控 vibe coding：按 `skills/vibe-sdd-workflow/SKILL.md` 检查定图纸、打地基、立规矩和阻断门禁。
 - 框架模板体检：运行 `scripts/validate-framework.sh`，检查必需文件、陈旧引用和产品代码边界。
 - 规则层级体检：检查 `AGENTS.md`、`CLAUDE.md`、skill、README 和 `docs/sdd/framework-boundaries.md` 是否仍保持入口、主控、事实、解释、校验分层。
+- 交接机制体检：运行 `scripts/validate-framework.sh`，检查 `HANDOFF.md` 的必需章节、基础格式和占位符。
 - UI 和工程结构变更：按 `docs/sdd/quality-gates.md` 选择验证预算，检查设计 token、文件职责和关键视口。
 - 部署变更：先根因排查，再执行可逆验证。
 

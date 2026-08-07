@@ -14,6 +14,7 @@
 - [ ] 未验证项已显式标注（理由 + 剩余风险）
 - [ ] openspec validate 通过
 - [ ] standard / strict lane：`scripts/validate-change.sh --archive-ready <change-dir>` 通过，或未运行原因已说明
+- [ ] 验证完成后已更新根目录 `HANDOFF.md`，且 `scripts/validate-framework.sh` 通过
 
 ## 2. 前端清单（涉及前端代码时）
 
@@ -60,6 +61,7 @@
 - [ ] 完成前自检：满足用户原始需求
 - [ ] 完成前自检：未改无关文件
 - [ ] 完成前自检：devlog.md 必要时已更新
+- [ ] 完成前自检：HANDOFF.md 已记录真实状态、证据、风险和下一次入口
 - [ ] **仅 framework-template 类 change**：Claude Code / Codex 真实执行一次 fast lane 小任务观察硬约束遵循（业务项目 change 可跳过）
 
 ## 7. 归档门禁

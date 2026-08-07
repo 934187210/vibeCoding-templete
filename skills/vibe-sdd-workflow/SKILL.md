@@ -14,6 +14,7 @@ description: 当用户要通过 vibe coding 开发、修改或扩展产品时使
 本 skill 是本模板中产品开发、规范变更和质量门禁任务的唯一流程主控。
 
 - `AGENTS.md` 只负责入口、铁律和 lane 路由。
+- `HANDOFF.md` 只负责上一任务的最新恢复摘要，不负责定义规则或保存历史。
 - 本 skill 负责决定是否能进入实现、需要读取哪些门禁、缺什么就停在哪里。
 - `spec/` 和当前 `openspec/changes/<change>/` 是事实来源。
 - `docs/sdd/` 和 `docs/templates/` 是按需解释资料，不是第一执行入口。
@@ -49,6 +50,7 @@ description: 当用户要通过 vibe coding 开发、修改或扩展产品时使
 
 本模板项目默认映射：
 
+- 跨会话恢复快照：`HANDOFF.md`
 - PRD / 产品需求：`spec/requirements.md`
 - ARCH / 架构设计：`spec/design.md`
 - TASKS / 任务拆分：`spec/tasks.md`
@@ -70,6 +72,30 @@ description: 当用户要通过 vibe coding 开发、修改或扩展产品时使
 - 已识别需要优先抽离的公共层。
 - 已检查 Git 状态和用户未提交改动。
 - 已确定验证方式。
+
+## HANDOFF 交接协议
+
+HANDOFF 是每次任务的最新跨会话交接快照。它不是 PRD、架构、计划、devlog 或规则源，不能覆盖用户最新指令、`AGENTS.md`、`CLAUDE.md`、本 skill 或当前 `spec/change`。
+
+任务开始时：
+
+1. 读取根目录 `HANDOFF.md`，核对上次任务的状态、风险、待确认问题和下一步。
+2. 用当前用户指令、Git 状态、spec 和 active change 验证重要事实。
+3. 若不存在 HANDOFF，先建立初始化快照，再决定是否进入实现。
+
+任务进行中：
+
+- 只按当前 change 的 `plan.md` 和模块闭环推进。
+- 任务阻塞、范围改变或会话即将结束时，记录可恢复状态；不要把临时猜测写成已确认事实。
+
+任务完成时，严格按以下顺序：
+
+1. 完成 AC、模块闭环和相关验证。
+2. 同步受影响的 spec、change、devlog 和计划。
+3. 最后覆盖更新根目录 `HANDOFF.md`，记录真实改动、当前状态、关键决策、验证证据、风险、下一步和用户待确认项。
+4. 运行 `scripts/validate-framework.sh`；standard / strict 继续运行 change 和 OpenSpec 校验。
+
+HANDOFF 不得包含 `.env` 内容、密钥、隐私数据或未经筛选的大段日志。历史细节继续保留在 OpenSpec、`spec/devlog.md` 和 Git。
 
 ## 阻断门禁
 
@@ -134,6 +160,8 @@ description: 当用户要通过 vibe coding 开发、修改或扩展产品时使
 连续失败且无新证据时，停止乱试，向用户提问或提出破局方案。
 
 ## 完成标准
+
+- 验证完成后已更新根目录 `HANDOFF.md`，并通过 HANDOFF 基础格式校验。
 
 最终回复必须包含：
 

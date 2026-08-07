@@ -54,3 +54,11 @@
   - 强化 `skills/vibe-sdd-workflow/SKILL.md` 的唯一流程主控定位，并新增任务路由表。
   - 将 `README.md` 定位为人类快速说明，将 `docs/sdd/` 和 `docs/templates/` 定位为按需解释资料。
   - 在 `docs/sdd/framework-boundaries.md` 中新增控制面、事实面、解释面和校验面分层，避免所有文档被 agent 当成同级强规则。
+
+## 2026-08-02
+
+- 增加跨会话 HANDOFF 机制：
+  - 根目录 `HANDOFF.md` 保存最新任务快照，记录当前状态、关键决策、验证证据、风险和下一步。
+  - `AGENTS.md`、`CLAUDE.md` 和 `vibe-sdd-workflow` 要求任务开始读取 HANDOFF，验证完成后更新 HANDOFF。
+  - 扩展 `scripts/validate-framework.sh` 检查 HANDOFF 必需章节、状态、日期和占位符。
+  - 明确 HANDOFF 不替代 spec、OpenSpec、devlog 或 Git 历史。
